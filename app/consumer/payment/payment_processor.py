@@ -39,6 +39,11 @@ class PaymentProcessor:
     ) -> Payment:
         payment = await self.repository.get_by_id(event.payment_id)
 
+        if payment is None:
+            raise ValueError(
+                f"Payment {event.payment_id} not found",
+            )
+
         if payment.status != PaymentStatusEnum.PENDING:
             logger.info(
                 "Payment %s already processed: status=%s",
